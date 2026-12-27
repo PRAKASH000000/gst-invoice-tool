@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free GST Invoice Generator — India</title><style>body{font-family:system-ui;max-width:760px;margin:24px auto;padding:16px}label{display:block;margin:10px 0}input,select{width:100%;padding:10px}button{padding:12px 18px}.total{font-size:22px;font-weight:700}@media print{button{display:none}}</style></head>
+<body><h1>GST Invoice Generator</h1><p>Free tool by Mr.Prakash. Enter details, calculate CGST/SGST or IGST, print/save PDF.</p>
+<label>Seller <input id="seller" value="Your Shop"></label><label>Buyer <input id="buyer" value="Customer"></label>
+<label>Amount (₹, before tax) <input id="amt" type="number" value="1000"></label>
+<label>GST rate % <select id="rate"><option>5</option><option selected>18</option><option>12</option><option>28</option><option>0</option></select></label>
+<label>Type <select id="type"><option value="intra">Within state (CGST+SGST)</option><option value="inter">Other state (IGST)</option></select></label>
+<p id="out" class="total"></p><button onclick="calc()">Calculate</button> <button onclick="window.print()">Print / Save PDF</button>
+<p><small>Calculator only, not tax advice. Verify rates/HSN with your CA.</small></p>
+<script>
+function gst(amount,rate,type){const tax=amount*rate/100;return{tax,total:amount+tax,cgst:type==='intra'?tax/2:0,sgst:type==='intra'?tax/2:0,igst:type==='inter'?tax:0}}
+function calc(){const a=+amt.value,r=+rate.value,t=type.value,g=gst(a,r,t);out.textContent=`${seller.value} → ${buyer.value}: Tax ₹${g.tax.toFixed(2)} (CGST ₹${g.cgst.toFixed(2)} SGST ₹${g.sgst.toFixed(2)} IGST ₹${g.igst.toFixed(2)}) Total ₹${g.total.toFixed(2)}`}
+calc();
+</script></body></html>
